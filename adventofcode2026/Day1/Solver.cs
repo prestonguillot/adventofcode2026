@@ -16,23 +16,23 @@ public static class Solver
         
         return
             inputs.IdentificationNumbers
-                .GroupBy(x => x)
-                .OrderByDescending(g => g.Count())
+                .GroupBy(id => id)
+                .OrderByDescending(idGroup => idGroup.Count())
                 .Take(3)
-                .Select(g => g.Key)
-                .Aggregate(1, (x, y) => x * y);
+                .Select(idGroup => idGroup.Key)
+                .Aggregate(1, (acc, curCount) => acc * curCount);
     }
 
     public static long SolvePartTwo(string input)
     {
         var inputs = Input.Parse(input);
         
-        return 
+        return
             inputs.IdentificationNumbers
-                .GroupBy(x => x)
-                .OrderBy(g => g.Count())
+                .GroupBy(id => id)
+                .OrderBy(idGroup => idGroup.Count())
                 .Take(3)
-                .Select(g => g.Key)
-                .Aggregate(1, (x, y) => x * y);
+                .Select(idGroup => idGroup.Key)
+                .Aggregate(1, (acc, curCount) => acc * curCount);
     }
 }
