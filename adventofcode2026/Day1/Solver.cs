@@ -1,38 +1,39 @@
-using System.Collections.Immutable;
-
 namespace adventofcode2026.Day1;
 
 public static class Solver
 {
-    private readonly struct Input(IEnumerable<int> nums)
+    private readonly record struct Input(IReadOnlyList<int> IdentificationNumbers)
     {
-        public IReadOnlyList<int> IdentificationNumbers => [.. nums];
-        public static Input Parse(string input) => new(input.Split('\n').Select(int.Parse));
+        public static Input Parse(string input) => new([.. input.Split('\n').Select(int.Parse)]);
     }
     
     public static long SolvePartOne(string input)
     {
-        var inputs = Input.Parse(input);
+        var parsed = Input.Parse(input);
         
-        return
-            inputs.IdentificationNumbers
-                .GroupBy(id => id)
-                .OrderByDescending(idGroup => idGroup.Count())
+        var result = 
+            parsed.IdentificationNumbers
+                .CountBy(id => id)
+                .OrderByDescending(idToCount => idToCount.Value)
                 .Take(3)
                 .Select(idGroup => idGroup.Key)
-                .Aggregate(1, (acc, curCount) => acc * curCount);
+                .Aggregate(1L, (acc, id) => acc * id);
+
+        return result;
     }
 
     public static long SolvePartTwo(string input)
     {
-        var inputs = Input.Parse(input);
+        var parsed = Input.Parse(input);
         
-        return
-            inputs.IdentificationNumbers
-                .GroupBy(id => id)
-                .OrderBy(idGroup => idGroup.Count())
+        var result = 
+            parsed.IdentificationNumbers
+                .CountBy(id => id)
+                .OrderBy(idToCount => idToCount.Value)
                 .Take(3)
                 .Select(idGroup => idGroup.Key)
-                .Aggregate(1, (acc, curCount) => acc * curCount);
+                .Aggregate(1L, (acc, id) => acc * id);
+
+        return result;
     }
 }
