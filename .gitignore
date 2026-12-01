@@ -1,0 +1,13 @@
+# .NET build output
+bin/
+obj/
+TestResults/
+
+# Rider
+.idea/
+*.user
+
+# OS / editor cruft
+.DS_Store
+*~
+*.swp
