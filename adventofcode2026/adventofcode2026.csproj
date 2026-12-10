@@ -11,4 +11,8 @@
     <None Include="Day*/input.txt" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\adventofcode2026F\adventofcode2026F.fsproj" />
+  </ItemGroup>
+
 </Project>

@@ -2,6 +2,7 @@
   <Folder Name="/Problems/">
     <File Path="Day1.txt" />
     <File Path="Day2.txt" />
+    <File Path="Day3.txt" />
   </Folder>
   <Project Path="adventofcode2026/adventofcode2026.csproj" />
   <Project Path="adventofcode2026F\adventofcode2026F.fsproj" />

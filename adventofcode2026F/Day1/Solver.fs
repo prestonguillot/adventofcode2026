@@ -8,6 +8,6 @@ let private solver sorter (input: string) =
     |> Array.map fst
     |> Array.fold (*) 1L
 
-let solvePartOne = solver (Array.sortByDescending snd)
+let solvePartOne input = solver (Array.sortByDescending snd) input
 
-let solvePartTwo  = solver (Array.sortBy snd)
+let solvePartTwo input= solver (Array.sortBy snd) input
